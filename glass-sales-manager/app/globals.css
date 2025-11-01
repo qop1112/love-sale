@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --radius-2xl: 1.25rem;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-bg text-white antialiased;
+  background-image: radial-gradient(1000px 600px at -10% -10%, rgba(255,255,255,0.05), transparent),
+                    radial-gradient(1000px 600px at 110% -10%, rgba(255,255,255,0.05), transparent);
+  min-height: 100vh;
+}
+
+/* Skip link for accessibility */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  width: auto;
+  height: auto;
+  padding: .5rem .75rem;
+  @apply rounded bg-white/10 backdrop-blur-md ring-2 ring-white/50;
+}
+
+/* Glass utility */
+.glass {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.14);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 8px 24px rgba(0,0,0,0.45);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  border-radius: var(--radius-2xl);
+}
+.glass:hover {
+  border-color: rgba(255,255,255,0.22);
+}
+
+.glass-hairline {
+  position: relative;
+}
+.glass-hairline::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.22), rgba(255,255,255,0.08));
+  -webkit-mask: 
+    linear-gradient(#000 0 0) content-box, 
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+}
+
+.noise {
+  background-image: url("/noise.png");
+  background-repeat: repeat;
+  mix-blend-mode: overlay;
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+.card {
+  @apply glass glass-hairline p-5;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center rounded-md border border-white/20 bg-white/5 px-3 py-2 text-sm font-medium shadow-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 hover:bg-white/10;
+}
+.btn-ghost {
+  @apply border-transparent bg-transparent hover:bg-white/5;
+}
+.input {
+  @apply block w-full rounded-md border border-white/20 bg-white/5 px-3 py-2 text-sm placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-white/50;
+}
+.label {
+  @apply text-sm text-white/80;
+}
+.badge {
+  @apply inline-flex items-center rounded-full border border-white/20 bg-white/5 px-2.5 py-0.5 text-xs;
+}
+
+.table {
+  @apply w-full text-sm;
+}
+.table th, .table td {
+  @apply px-3 py-2.5;
+}
+.table thead th {
+  @apply text-left text-white/70 font-medium;
+}
+.table tbody tr {
+  @apply border-t border-white/10;
+}
+.table tbody tr:hover {
+  @apply bg-white/5;
+}
+
+/* Reduce motion for users pref */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
